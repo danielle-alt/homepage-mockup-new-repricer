@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seller Snap: New Engine Landing Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --bg-soft:#F6F7FB;
+    --bg-blue:#F1F1FE;
+    --navy:#0F1C3D;
+    --navy-2:#1A2748;
+    --blue:#0000F5;
+    --blue-700:#0000C4;
+    --blue-soft:#E6E6FE;
+    --blue-tile:#E4E4FE;
+    --ink:#0F1C3D;
+    --slate:#5A6473;
+    --slate-2:#737B86;
+    --line:#E7E9F0;
+    --radius-lg:22px;
+    --radius:16px;
+    --radius-sm:12px;
+    --font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  .narrow{max-width:760px;margin:0 auto}
+  h1,h2,h3,h4{letter-spacing:-0.02em;font-weight:800;line-height:1.1}
+  a{color:inherit;text-decoration:none}
+
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--slate-2)}
+  .eyebrow.blue{color:var(--blue)}
+  .eyebrow.light{color:#9FB0D6}
+
+  .btn{display:inline-block;font-weight:700;font-size:16px;padding:15px 28px;border-radius:var(--radius-sm);cursor:pointer;border:0;transition:.15s}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--blue-700)}
+  .btn-light{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-light:hover{border-color:#c7ccd8}
+  .btn-on-navy{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+  .btn-on-navy:hover{border-color:rgba(255,255,255,.65)}
+
+  section{padding:58px 0}
+  .center{text-align:center}
+  h2.sec{font-size:38px;margin-top:12px}
+  p.lead{font-size:19px;color:var(--slate);margin-top:16px}
+
+  /* NAV */
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+  .logo .mk{width:28px;height:28px;border-radius:8px;background:var(--blue)}
+  .nav .links{display:flex;gap:26px;font-size:15px;font-weight:600;color:var(--slate)}
+  .nav .right{display:flex;gap:14px;align-items:center}
+  .btn-sm{padding:10px 18px;font-size:14.5px}
+  .login{font-weight:700;font-size:15px}
+
+  /* HERO (navy moment) */
+  .hero-card{background:var(--navy);border-radius:var(--radius-lg);padding:62px 40px 66px;text-align:center;color:#fff}
+  .badge{display:inline-block;background:rgba(255,255,255,.1);color:#C9D2EC;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;border-radius:30px}
+  .hero-card h1{font-size:58px;color:#fff;margin-top:26px}
+  .hero-card .sub{font-size:21px;color:#AEB8D0;margin:22px auto 0;max-width:560px;font-weight:500;line-height:1.45}
+  .hero-card .cta{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .hero-card .tag{margin-top:24px;font-size:14px;letter-spacing:.04em;color:#8C99B8;font-weight:600}
+
+  .trusted{margin-top:36px;text-align:center}
+  .trusted .th{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--slate-2)}
+  .trusted .logos{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+  .trusted .logo-pill{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 18px;font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:9px}
+  .trusted .logo-pill .dot{width:18px;height:18px;border-radius:5px;background:var(--blue-tile)}
+  .trusted .scores{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:18px;color:var(--slate);font-size:15px}
+  .trusted .stars{color:#F5A623;font-size:15px;letter-spacing:2px}
+  .trusted .rate{font-weight:800;color:var(--ink)}
+
+  /* STORY */
+  .story{text-align:center}
+  .story p{font-size:20px;color:#36404f;margin-top:18px;line-height:1.6}
+  .story .meet{font-size:30px;font-weight:800;color:var(--ink);margin-top:26px}
+
+  /* STAT */
+  .stat{text-align:center}
+  .stat .big{font-size:96px;font-weight:800;color:var(--blue);line-height:1;letter-spacing:-.04em;margin-top:14px}
+  .stat .cap{font-size:30px;font-weight:800;margin-top:6px}
+  .stat .sub{font-size:17px;color:var(--slate);margin-top:14px}
+
+  /* REFRAME (light) */
+  .panel{background:var(--bg-soft);border-radius:var(--radius-lg)}
+  .panel.blue{background:var(--bg-blue)}
+  .reframe{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:48px 52px}
+  .reframe .col{padding:0 36px}
+  .reframe .col:first-child{border-right:1px solid #E0E2EC}
+  .reframe .k{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--slate-2)}
+  .reframe .col.win .k{color:var(--blue)}
+  .reframe h3{font-size:27px;margin-top:14px}
+
+  /* WHAT CHANGED cards */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:46px}
+  .fcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .fcard .ic{width:44px;height:44px;border-radius:12px;background:var(--blue-tile);display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:20px;font-weight:800}
+  .fcard h4{font-size:21px;margin-top:18px}
+  .fcard p{font-size:15.5px;color:var(--slate);margin-top:10px}
+
+  /* HOW IT WORKS (light blue) */
+  .how{background:var(--bg-blue);border-radius:var(--radius-lg);padding:54px 44px}
+  .how h2{font-size:36px;margin-top:12px}
+  .callout{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;margin:28px auto 0;max-width:760px;font-size:16px;color:#3a4658;line-height:1.6}
+  .callout b{color:var(--blue)}
+  .how-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+  .how-col{border-radius:var(--radius);padding:26px 28px}
+  .how-col.other{background:#fff;border:1px solid var(--line)}
+  .how-col.us{background:var(--blue);color:#fff}
+  .how-col .h{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .how-col.other .h{color:var(--slate-2)}
+  .how-col.us .h{color:#C9C9FF}
+  .how-col ul{list-style:none;margin-top:16px}
+  .how-col li{font-size:16px;margin:14px 0;padding-left:26px;position:relative}
+  .how-col.other li{color:var(--slate)}
+  .how-col.other li:before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:#B9C0CC}
+  .how-col.us li{color:#EFEFFF}
+  .how-col.us li:before{content:"\2713";position:absolute;left:0;top:0;color:#fff;font-weight:800}
+
+  /* SCALE */
+  .scale-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+  .mode{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative}
+  .mode.def{border:2px solid var(--blue)}
+  .mode .tag-def{position:absolute;top:-13px;left:24px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:5px 13px;border-radius:20px}
+  .mode .nm{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+  .mode .for{font-size:12.5px;font-weight:700;color:var(--slate-2);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+  .mode p{font-size:15px;color:var(--slate);margin-top:14px}
+  .surge{margin-top:20px;background:var(--blue);border-radius:var(--radius);padding:30px 32px;display:flex;gap:22px;align-items:flex-start;color:#fff}
+  .surge .sb{flex:none;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;padding:9px 15px;border-radius:10px}
+  .surge h4{font-size:20px;color:#fff}
+  .surge p{font-size:15.5px;color:#D7D7FF;margin-top:8px}
+
+  /* HOW IT WORKS steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px;text-align:left}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .step .num{width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .step h4{font-size:18px;margin-top:16px}
+  .step p{font-size:15px;color:var(--slate);margin-top:8px}
+
+  /* SCALE slider */
+  .scale-wrap{margin-top:42px;display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:stretch}
+  .slider-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:32px 34px}
+  .slider-labels{display:flex;justify-content:space-between;margin-bottom:12px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--slate-2)}
+  .slider-labels .lab{cursor:pointer;transition:.15s}
+  .slider-labels .lab.on{color:var(--blue)}
+  input.scale-range{width:100%;-webkit-appearance:none;appearance:none;height:8px;border-radius:6px;background:linear-gradient(90deg,#C9C9FB 0%,#7B7BF6 50%,#0000F5 100%);outline:none;cursor:pointer}
+  input.scale-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--blue);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  input.scale-range::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--blue);cursor:pointer}
+  .readout{margin-top:26px}
+  .readout .nm{font-size:23px;font-weight:800;color:var(--ink)}
+  .readout .for{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin-top:4px}
+  .readout p{font-size:15.5px;color:var(--slate);margin-top:12px;min-height:66px}
+  .meters{margin-top:8px}
+  .meter{margin:12px 0}
+  .meter .ml{display:flex;justify-content:space-between;font-size:13px;color:var(--slate);font-weight:600;margin-bottom:6px}
+  .bar{height:8px;border-radius:6px;background:#EEF0F6;overflow:hidden}
+  .bar span{display:block;height:100%;background:var(--blue);border-radius:6px;width:50%;transition:width .45s cubic-bezier(.4,0,.2,1)}
+  .scale-note{background:var(--bg-soft);border:1px dashed #C9CEDC;border-radius:var(--radius);padding:24px 26px;display:flex;flex-direction:column;justify-content:center}
+  .scale-note .nt{display:inline-block;align-self:flex-start;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:8px;margin-bottom:14px}
+  .scale-note p{font-size:15px;color:var(--slate);line-height:1.6}
+
+  /* SURGE feature */
+  .surge-feature{background:var(--blue);border-radius:var(--radius-lg);padding:56px 48px;color:#fff;text-align:center}
+  .surge-feature .eb{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#C9C9FF}
+  .surge-feature h2{font-size:40px;color:#fff;margin-top:14px}
+  .surge-feature .lead2{font-size:19px;color:#DCDCFF;margin:16px auto 0;max-width:640px;line-height:1.5}
+  .surge-chips{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .surge-chips span{background:rgba(255,255,255,.15);color:#fff;font-size:14px;font-weight:600;padding:9px 16px;border-radius:30px}
+  .surge-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px;text-align:left}
+  .surge-compare .sc{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius);padding:24px 26px}
+  .surge-compare .sc .t{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#C9C9FF}
+  .surge-compare .sc h4{font-size:19px;color:#fff;margin-top:6px}
+  .surge-compare .sc p{font-size:15px;color:#DCDCFF;margin-top:10px;line-height:1.55}
+  .surge-when{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;text-align:left}
+  .surge-when .sw{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius);padding:22px 24px}
+  .surge-when .sw h4{font-size:16.5px;color:#fff}
+  .surge-when .sw p{font-size:14.5px;color:#DCDCFF;margin-top:8px;line-height:1.55}
+  .surge-caution{margin-top:26px;font-size:14.5px;color:#C9C9FF;max-width:680px;margin-left:auto;margin-right:auto;line-height:1.6}
+
+  /* MID CTA + testimonials */
+  .midcta{text-align:center;padding:52px 40px}
+  .midcta h3{font-size:30px}
+  .midcta p{font-size:18px;color:var(--slate);margin-top:10px}
+  .midcta .btn{margin-top:26px}
+
+  .testi{padding:50px 52px}
+  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+  .quote{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .quote .q{font-size:18px;color:var(--ink);line-height:1.5}
+  .quote .who{font-size:14px;color:var(--slate);margin-top:18px;font-weight:600}
+
+  /* FAQ */
+  .faq{margin-top:40px}
+  .qa{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:22px 26px;margin-bottom:12px}
+  .qa .qh{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:17px;font-weight:700}
+  .qa .qh .chev{color:var(--slate-2);font-weight:400}
+  .qa .a{font-size:15.5px;color:var(--slate);margin-top:12px;line-height:1.6}
+
+  /* FINAL CTA (navy moment) */
+  .final{background:var(--navy);border-radius:var(--radius-lg);padding:70px 40px;text-align:center;color:#fff}
+  .final h2{font-size:46px;color:#fff}
+  .final p{font-size:18px;color:#AEB8D0;margin-top:16px}
+  .final .btn{margin-top:30px}
+
+  footer{padding:40px 0 60px;color:var(--slate-2);font-size:14px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:center}
+
+  @media(max-width:880px){
+    .nav .links{display:none}
+    .hero-card h1{font-size:40px}
+    h2.sec,.how h2{font-size:30px}
+    .final h2{font-size:34px}
+    .stat .big{font-size:68px}
+    .grid2,.how-grid,.scale-grid,.reframe,.quotes,.steps,.scale-wrap,.surge-compare,.surge-when{grid-template-columns:1fr}
+    .reframe .col:first-child{border-right:0;border-bottom:1px solid #E0E2EC;padding-bottom:28px;margin-bottom:28px}
+    .reframe .col{padding:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- NAV -->
+  <div class="nav">
+    <div class="logo"><span class="mk"></span> Seller Snap</div>
+    <div class="links">
+      <span>Why Seller Snap</span><span>The new engine</span><span>Pricing</span><span>Resources</span>
+    </div>
+    <div class="right">
+      <span class="login">Log in</span>
+      <span class="btn btn-primary btn-sm">Start free trial</span>
+    </div>
+  </div>
+
+  <!-- HERO (navy moment) -->
+  <div class="hero-card">
+    <span class="badge">New engine + new interface</span>
+    <h1>A New Engine.<br>A New Era of Repricing.</h1>
+    <p class="sub">Game Theory, a decade of experience, proprietary data, and AI. Our most advanced engine yet.</p>
+    <div class="cta">
+      <span class="btn btn-primary">Start free trial</span>
+      <span class="btn btn-on-navy">See what changed</span>
+    </div>
+    <div class="tag">Save time. Avoid price wars. Maximize profits.</div>
+  </div>
+
+  <!-- TRUSTED BY -->
+  <div class="trusted">
+    <div class="th">Trusted by Amazon Sellers</div>
+    <div class="logos">
+      <span class="logo-pill"><span class="dot"></span> Amazon Advertising Partner</span>
+      <span class="logo-pill"><span class="dot"></span> Walmart Solution Provider</span>
+      <span class="logo-pill"><span class="dot"></span> Amazon SP Network</span>
+    </div>
+    <div class="scores">
+      <span class="stars">★★★★★</span>
+      <span class="rate">4.9</span><span>Amazon App Store rating</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- STORY -->
+<section>
+  <div class="wrap narrow story">
+    <span class="eyebrow blue">Ten years in the making</span>
+    <p>Ten years ago, Seller Snap introduced Game Theory to Amazon repricing. When everyone else was racing to win the Buy Box, we were asking a different question: how do we make sellers more money?</p>
+    <p>That philosophy, and a decade of real-world experience, proprietary data, and AI, is what powers our newest engine.</p>
+    <div class="meet">Meet Seller Snap.</div>
+  </div>
+</section>
+
+<!-- BENCHMARK STAT -->
+<section style="padding-top:18px">
+  <div class="wrap narrow stat">
+    <span class="eyebrow">Benchmark result</span>
+    <div class="big">~10%</div>
+    <div class="cap">more profit than Amazon's own AI repricer</div>
+    <div class="sub">Validated across 12+ months of live listings. A test result, not a guarantee.</div>
+  </div>
+</section>
+
+<!-- REFRAME -->
+<section style="padding-top:18px">
+  <div class="wrap">
+    <div class="panel reframe">
+      <div class="col">
+        <div class="k">Every other repricer</div>
+        <h3>Built to win the Buy Box.</h3>
+      </div>
+      <div class="col win">
+        <div class="k">Seller Snap</div>
+        <h3>Built to make you more money. Not the same thing.</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT CHANGED -->
+<section>
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">What's new</span>
+      <h2 class="sec">The most advanced version of the engine you trust.</h2>
+    </div>
+    <div class="grid2">
+      <div class="fcard">
+        <div class="ic">◑</div>
+        <h4>Better decisions</h4>
+        <p>Uses regional Buy Box data to price to the winning offer in each location, not just nationally. Models what competitors will do next, not just what they just did.</p>
+      </div>
+      <div class="fcard">
+        <div class="ic">↗</div>
+        <h4>Profit-first by design</h4>
+        <p>Won't compete for the Buy Box when winning would cost you. Recovers margin the moment a competitor backs off. Built to find the ceiling, not just defend the floor.</p>
+      </div>
+      <div class="fcard">
+        <div class="ic">◇</div>
+        <h4>Price war detection</h4>
+        <p>Spots a downward price spiral and steps in to protect margin instead of dropping with it. Stops the race before it eats into your profit.</p>
+      </div>
+      <div class="fcard">
+        <div class="ic">≡</div>
+        <h4>Built for your strategy</h4>
+        <p>One aggressiveness scale, Conservative to Aggressive, plus a separate Surge power mode for clearance. Your custom conditions still work alongside it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="wrap">
+    <div class="how center">
+      <span class="eyebrow blue">How it works</span>
+      <h2>The repricer that works out the winning price, then prices to it.</h2>
+      <div class="callout"><b>What is Game Theory AI?</b> It is a mathematical approach that models how competitors are likely to behave, not just what they did a second ago. Instead of reacting to each price change, Seller Snap anticipates the next move and prices accordingly.</div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h4>Reads the market</h4>
+          <p>Pulls regional Buy Box data and reads competition at a per-region level, so it understands the real picture on each listing, not just a national snapshot.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h4>Predicts the next move</h4>
+          <p>Game Theory models what competitors are likely to do next, so the engine plans ahead instead of simply reacting to the last price change.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h4>Prices to the winning price</h4>
+          <p>It works out the profit-optimal price and sets it in one pass, always within the minimum and maximum you control, and recovers margin the moment pressure eases.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGGRESSIVENESS SCALE -->
+<section>
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Aggressiveness scale</span>
+      <h2 class="sec">Your strategy. Your catalog. Your call.</h2>
+      <p class="lead narrow">One scale with three settings. Start on Balanced and adjust per product whenever you like.</p>
+    </div>
+    <div class="scale-wrap">
+      <div class="slider-card">
+        <div class="slider-labels">
+          <span class="lab" data-i="0">Conservative</span>
+          <span class="lab" data-i="1">Balanced</span>
+          <span class="lab" data-i="2">Aggressive</span>
+        </div>
+        <input type="range" min="0" max="2" step="1" value="1" class="scale-range" id="scaleRange" aria-label="Aggressiveness scale">
+        <div class="readout">
+          <div class="nm" id="scaleName">Balanced</div>
+          <div class="for" id="scaleFor">Everyday default · Recommended</div>
+          <p id="scaleDesc">A healthy balance of profit and Buy Box wins. The solid everyday default, benchmarked against Amazon's own AI repricer.</p>
+          <div class="meters">
+            <div class="meter">
+              <div class="ml"><span>Margin protection</span></div>
+              <div class="bar"><span id="barMargin" style="width:65%"></span></div>
+            </div>
+            <div class="meter">
+              <div class="ml"><span>Buy Box drive</span></div>
+              <div class="bar"><span id="barBuyBox" style="width:65%"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scale-note">
+        <span class="nt">Animated sliding scale</span>
+        <p>Drag the slider to see how each setting balances margin protection against Buy Box drive. In the live page this is an animated sliding scale that moves smoothly between Conservative, Balanced, and Aggressive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SURGE (dedicated power mode) -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="surge-feature">
+      <div class="eb">Surge Mode · A separate power mode</div>
+      <h2>When you need to win the Buy Box, go all-in with Surge.</h2>
+      <p class="lead2">Surge Mode is a high-intensity power mode that goes all-in on winning the Buy Box. It reprices continuously and pursues close to the maximum possible Buy Box share. Because it prioritizes winning over margin, it is a deliberate, situational tool, not an everyday one. It is the successor to the old Win Buy Box strategy, now with the new engine behind it.</p>
+      <div class="surge-when">
+        <div class="sw">
+          <h4>Liquidation</h4>
+          <p>Move aging or end-of-season stock quickly when your goal is to clear inventory.</p>
+        </div>
+        <div class="sw">
+          <h4>When orders matter more than margin</h4>
+          <p>Surge trades profit per sale for more Buy Box share and more orders.</p>
+        </div>
+        <div class="sw">
+          <h4>As a condition, not always-on</h4>
+          <p>Trigger it when inventory is older than a set number of days, then switch it off once the stock has moved.</p>
+        </div>
+      </div>
+      <div class="surge-compare">
+        <div class="sc">
+          <div class="t">Aggressive · on the scale</div>
+          <h4>Compete hard, every day</h4>
+          <p>Competes hard while still protecting some margin. An everyday setting for competitive categories where you are growing share.</p>
+        </div>
+        <div class="sc">
+          <div class="t">Surge Mode · power mode</div>
+          <h4>Win the Buy Box, situationally</h4>
+          <p>Goes all-in to win the Buy Box at almost any cost. Situational only, for liquidation and clearance.</p>
+        </div>
+      </div>
+      <div class="surge-caution">You switch Surge on for a listing or preset from the Repricing tab. Because it is intentionally aggressive, a caution prompt asks you to confirm before it runs.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MID CTA -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="panel blue midcta">
+      <h3>See it in action. 15 days free, no credit card.</h3>
+      <p>Join the sellers who have already made the switch.</p>
+      <span class="btn btn-primary">Start free trial</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="panel testi center">
+      <span class="eyebrow">What sellers say</span>
+      <h2 class="sec">12+ months of beta testing with real sellers.</h2>
+      <div class="quotes" style="text-align:left">
+        <div class="quote">
+          <div class="q">"I moved about 30 of my slower SKUs onto the new engine for two weeks. It stopped racing down to my floor and started holding price when competitors backed off. Three of those listings are sitting higher than they have in months, and I haven't lost Buy Box share."</div>
+          <div class="who">[Placeholder] Affiliate beta tester · 2 weeks on the new engine</div>
+        </div>
+        <div class="quote">
+          <div class="q">"By week three I'd stopped checking it every morning. It was making the same calls I would have, just faster and across more listings at once. Margin on my test products is up and I didn't have to touch a single rule."</div>
+          <div class="who">[Placeholder] Affiliate beta tester · 3 weeks on the new engine</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap narrow">
+    <div class="center">
+      <span class="eyebrow">Common questions</span>
+      <h2 class="sec">Everything you need to know.</h2>
+    </div>
+    <div class="faq">
+      <div class="qa">
+        <div class="qh">How is the new engine different from the legacy algorithm? <span class="chev">▾</span></div>
+        <div class="a">It's an evolution of what you've used for years: the same foundation, made stronger. With more data and better engineering, it makes faster, better pricing decisions across more situations.</div>
+      </div>
+      <div class="qa">
+        <div class="qh">Why should I switch? <span class="chev">▾</span></div>
+        <div class="a">The new engine uses more precise data to make better pricing decisions, and in our testing it has left sellers more profitable at scale. There's no pressure to switch right away: try it on a few products and compare the results for yourself.</div>
+      </div>
+      <div class="qa">
+        <div class="qh">What is actually different about how it works? <span class="chev">▾</span></div>
+        <div class="a">The legacy algorithm reacted to price changes as they happened. The new engine has access to data that points to the winning price before it acts, rather than testing prices one step at a time. It also reads competition at a more granular, per-region level, so it makes a better decision on each listing.</div>
+      </div>
+      <div class="qa">
+        <div class="qh">How fast does it react to a Buy Box change? <span class="chev">▾</span></div>
+        <div class="a">Roughly 30 to 60 seconds for listings Amazon flags as having just lost the Buy Box. Your highest-value listings are refreshed most often.</div>
+      </div>
+      <div class="qa">
+        <div class="qh">Can I still use my custom conditions and rule-based repricing? <span class="chev">▾</span></div>
+        <div class="a">Yes, fully. Custom conditions are unchanged and fully supported. The new aggressiveness settings are an addition, not a replacement.</div>
+      </div>
+      <div class="qa">
+        <div class="qh">Will the new engine respect my minimum and maximum prices? <span class="chev">▾</span></div>
+        <div class="a">Always. It will never price outside your configured range, and it also respects Amazon's Competitive Price Threshold and any Minimum Advertised Price.</div>
+      </div>
+      <div class="qa">
+        <div class="qh">What happened to the legacy algorithm? Is it being removed? <span class="chev">▾</span></div>
+        <div class="a">The legacy algorithm is still available for now, and switching is your choice: move a product to the new engine when you're ready, and switch back at any time. Over time the legacy version will be phased out as the new engine becomes the standard, but there's nothing you need to do today, and we'll guide you through any change well in advance.</div>
+      </div>
+      <div class="qa">
+        <div class="qh">Is this going to break my current setup? <span class="chev">▾</span></div>
+        <div class="a">No. You opt in one product at a time, at your own pace. Your existing conditions, strategy settings, and repricing rules stay exactly as they are. The new engine works underneath the same workflow you already know.</div>
+      </div>
+      <div class="qa">
+        <div class="qh">Should I use Surge Mode for everyday repricing? <span class="chev">▾</span></div>
+        <div class="a">No. Surge Mode forgoes margin to win the Buy Box, so it's best used deliberately, ideally through a condition, then switched off once your stock has moved. For everyday repricing use Balanced, or Aggressive when you want to compete harder.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA (navy moment) -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="final">
+      <h2>Built to make you more money.<br>Try it free.</h2>
+      <p>15 days free. No credit card needed. Set up in minutes.</p>
+      <span class="btn btn-primary">Start free trial</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot">
+    <div class="logo" style="font-size:16px"><span class="mk"></span> Seller Snap</div>
+    <div>© 2026 Seller Snap · Profit-first repricing for Amazon sellers</div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var data = [
+      {nm:"Conservative", forr:"Protect margin", desc:"Protects margin first and steps aside from the Buy Box rather than pricing too low. Best for premium, high-margin, or slow-moving SKUs.", margin:92, buybox:34},
+      {nm:"Balanced", forr:"Everyday default · Recommended", desc:"A healthy balance of profit and Buy Box wins. The solid everyday default, benchmarked against Amazon's own AI repricer.", margin:65, buybox:65},
+      {nm:"Aggressive", forr:"Grow share", desc:"Pushes harder for Buy Box share and accepts lower margins. Best for competitive categories where you are growing volume.", margin:38, buybox:93}
+    ];
+    var range = document.getElementById("scaleRange");
+    var nm = document.getElementById("scaleName");
+    var forEl = document.getElementById("scaleFor");
+    var desc = document.getElementById("scaleDesc");
+    var bm = document.getElementById("barMargin");
+    var bb = document.getElementById("barBuyBox");
+    var labs = document.querySelectorAll(".slider-labels .lab");
+    function render(i){
+      var d = data[i];
+      nm.textContent = d.nm;
+      forEl.textContent = d.forr;
+      desc.textContent = d.desc;
+      bm.style.width = d.margin + "%";
+      bb.style.width = d.buybox + "%";
+      labs.forEach(function(l){ l.classList.toggle("on", parseInt(l.getAttribute("data-i"),10) === i); });
+    }
+    range.addEventListener("input", function(){ render(parseInt(range.value,10)); });
+    labs.forEach(function(l){
+      l.addEventListener("click", function(){
+        var i = parseInt(l.getAttribute("data-i"),10);
+        range.value = i; render(i);
+      });
+    });
+    render(1);
+  })();
+</script>
+
+</body>
+</html>
